@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Special Someone ❤️</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #000000;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    text-align: center;
+    color: white;
+  }
+
+  .container {
+    background: rgba(20, 20, 20, 0.95);
+    padding: 35px 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255, 77, 109, 0.7);
+    max-width: 420px;
+    width: 90%;
+    z-index: 100;
+    position: relative;
+    border: 2px solid #ff4d6d;
+  }
+
+  .heart-icon {
+    font-size: 55px;
+    animation: heartbeat 1s infinite;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+
+  h1 {
+    color: #ff4d6d;
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    color: #f1f1f1;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    min-height: 50px;
+  }
+
+  button {
+    padding: 12px 28px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    z-index: 101;
+  }
+
+  #yesBtn {
+    background-color: #ff4d6d;
+    color: white;
+    box-shadow: 0 0 15px #ff4d6d;
+  }
+
+  #yesBtn:active {
+    transform: scale(0.95);
+  }
+
+  #noBtn {
+    background-color: #555555;
+    color: white;
+    transition: 0.2s;
+  }
+
+  #proposalMessage {
+    display: none;
+  }
+
+  /* আতশবাজির স্টাইল */
+  .spark {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 50;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- প্রথম প্রশ্ন -->
+  <div id="questionBox">
+    <div class="heart-icon">❤️</div>
+    <h1>Will you listen to my heart?</h1>
+    <p>Will you be my forever special person and new year companion?</p>
+    <div class="buttons">
+      <button type="button" id="yesBtn">Yes 💖</button>
+      <button type="button" id="noBtn">No 💔</button>
+    </div>
+  </div>
+
+  <!-- মেসেজ অংশ -->
+  <div id="proposalMessage">
+    <div class="heart-icon">✨🎆💖</div>
+    <h1>Sorry Janu! I Love You & I Miss You! ❤️</h1>
+    <p>
+      I love you so much and I miss you every single moment! 
+      Will you stay with me for the rest of my life and be my companion in this new year? 
+      Please never stay angry with me. Stay with me forever! <br><br>
+      <strong style="color: #ff758f; font-size: 19px;">Forever Yours! 😘✨</strong>
+    </p>
+  </div>
+</div>
+
+<script>
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const questionBox = document.getElementById('questionBox');
+  const proposalMessage = document.getElementById('proposalMessage');
+
+  // 'No' বাটন সরানোর কোড
+  function moveNoButton() {
+    const x = Math.floor(Math.random() * 160) - 80;
+    const y = Math.floor(Math.random() * 160) - 80;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  }
+
+  noBtn.addEventListener('mouseover', moveNoButton);
+  noBtn.addEventListener('touchstart', moveNoButton);
+  noBtn.addEventListener('click', moveNoButton);
+
+  // 'Yes' বাটনে ক্লিক করলে যা হবে
+  yesBtn.addEventListener('click', function() {
+    questionBox.style.display = 'none';
+    proposalMessage.style.display = 'block';
+    
+    // সাথে সাথে আতশবাজি শুরু হবে
+    launchFireworks();
+    setInterval(launchFireworks, 400);
+  });
+
+  // আতশবাজি ফোটানোর ফাংশন
+  function launchFireworks() {
+    const colors = ['#ff4d6d', '#ffd166', '#06d6a0', '#118ab2', '#ffffff', '#ff007f', '#00f5d4'];
+    const startX = Math.random() * window.innerWidth;
+    const startY = Math.random() * (window.innerHeight * 0.7);
+
+    for (let i = 0; i < 35; i++) {
+      const spark = document.createElement('div');
+      spark.className = 'spark';
+      spark.style.left = startX + 'px';
+      spark.style.top = startY + 'px';
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      spark.style.backgroundColor = color;
+      spark.style.boxShadow = `0 0 12px ${color}, 0 0 20px ${color}`;
+      document.body.appendChild(spark);
+
+      const angle = Math.random() * Math.PI * 2;
+      const speed = Math.random() * 180 + 50;
+      const destX = Math.cos(angle) * speed;
+      const destY = Math.sin(angle) * speed;
+
+      spark.animate([
+        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+        { transform: `translate(${destX}px, ${destY}px) scale(0)`, opacity: 0 }
+      ], {
+        duration: 1000,
+        easing: 'ease-out'
+      });
+
+      setTimeout(() => {
+        spark.remove();
+      }, 1000);
+    }
+  }
+</script>
+
+</body>
+</html>
